@@ -1,0 +1,57 @@
+# Walmart Sales Forecasting
+
+## Problem Statement
+Build a demand forecasting system for Walmart weekly sales to support inventory planning, staffing, and promotion strategy. The goal is to predict **Weekly_Sales** accurately while keeping the pipeline interpretable and business‑ready.
+
+## Dataset Description
+- Source: Walmart sales dataset (`Walmart Data Analysis and Forcasting.csv`)
+- Target: `Weekly_Sales`
+- Key fields: `Store`, `Date`, `Holiday_Flag`, `Temperature`, `Fuel_Price`, `CPI`, `Unemployment`
+- Engineered time fields: `year`, `quarter`, `month`, `week`, `day`, `day_of_month`
+
+## EDA Insights
+- Sales show seasonality and time‑based patterns across the year.
+- Holiday weeks show visible spikes in demand.
+- Store‑level demand varies significantly, indicating different local dynamics.
+
+## Features Created
+- **Lag features:** `lag_1`, `lag_2`, `lag_4`
+- **Rolling means:** `rolling_mean_4`, `rolling_mean_8`
+- **Rolling volatility:** `rolling_std_4`
+- **Holiday context:** `weeks_before_holiday`, `weeks_after_holiday` (optional)
+- **Store treated as categorical** for modeling
+
+## Models Used
+- Linear Regression
+- Random Forest
+- Gradient Boosting
+- XGBoost (if available)
+
+## Results (Evaluation Metrics)
+Metrics computed for each model:
+- MAE
+- RMSE
+- MAPE
+- WAPE (optional)
+
+A comparison table ranks models by error; the best model is used for final forecasting.
+
+## Business Impact
+- **Inventory planning:** reduces stockouts by anticipating peak weeks.
+- **Promotion strategy:** aligns campaigns with high‑demand periods.
+- **Cost control:** avoids overstock by improving demand accuracy.
+- **Store strategy:** highlights top vs low performing locations.
+
+## Sample Visuals (from notebook)
+- Actual vs Predicted sales (test period)
+- Feature importance (top drivers of demand)
+- Forecast demonstration (next 12 weeks)
+
+---
+
+### Project Structure
+- `data/` → raw and cleaned datasets
+- `notebooks/1_cleaning.ipynb` → cleaning & time feature creation
+- `notebooks/3_Feature_enginnering.ipynb` → lag/rolling feature creation
+- `notebooks/4_modeling.ipynb` → modeling, evaluation, business insights, forecast demo
+
